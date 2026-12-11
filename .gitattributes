@@ -1,0 +1,4 @@
+# Scripts and configs run on Linux servers - keep LF line endings on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.ttf binary

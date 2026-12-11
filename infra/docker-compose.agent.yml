@@ -1,0 +1,27 @@
+# Own project name: on the Hetzner box this runs next to the panel stack
+# (project "infra") from the same folder and must not touch it.
+name: mc-agent
+
+services:
+  mc-agent:
+    build:
+      context: ..
+      dockerfile: agent/Dockerfile
+    container_name: mc-agent
+    restart: unless-stopped
+    env_file:
+      - ../agent/.env
+    environment:
+      PORT: 7700
+      # Minecraft containers bind to this node's Tailscale IP only.
+      BIND_ADDRESS: ${AGENT_TAILSCALE_IP:-100.64.0.10}
+      MC_OOM_SCORE_ADJ: ${MC_OOM_SCORE_ADJ:-0}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Direct access to each server's data volume for the file manager/backups.
+      - /var/lib/docker/volumes:/volumes
+      - ${HOME}/mc-backups:/backups
+    # Bind only to the Tailscale interface so these ports are unreachable
+    # from the internet or the home LAN directly - only via the tailnet.
+    ports:
+      - "${AGENT_TAILSCALE_IP:-100.64.0.10}:7700:7700"

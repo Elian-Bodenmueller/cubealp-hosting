@@ -1,0 +1,17 @@
+[Unit]
+Description=CubeAlp pack lab: test-installs popular modpacks one at a time
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cubealp-packlab
+ExecStart=/usr/bin/python3 -u %h/cubealp-packlab/packlab.py
+Restart=on-failure
+RestartSec=5min
+Nice=10
+MemoryMax=200M
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

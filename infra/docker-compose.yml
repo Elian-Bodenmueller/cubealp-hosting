@@ -1,0 +1,116 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mcpanel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: mcpanel
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [internal]
+
+  panel-api:
+    build:
+      context: ..
+      dockerfile: panel/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../panel/api/.env
+    volumes:
+      - router-config:/router-config
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Second copy of the home server's Minecraft backups (see src/offsite.ts).
+      - /root/cubealp-backups/minecraft:/offsite
+    depends_on:
+      - postgres
+    networks: [internal]
+
+  # Nightly database dump, kept 14 days. Restore with:
+  #   gunzip -c FILE | docker compose exec -T postgres psql -U mcpanel mcpanel
+  db-backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - /root/cubealp-backups/db:/backups
+    depends_on:
+      - postgres
+    networks: [internal]
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -o pipefail
+        while true; do
+          f=/backups/mcpanel-$$(date +%Y-%m-%d_%H%M).sql.gz
+          if pg_dump -h postgres -U mcpanel mcpanel | gzip > "$$f.part"; then
+            mv "$$f.part" "$$f"; echo "db backup ok: $$f"
+          else
+            rm -f "$$f.part"; echo "db backup FAILED" >&2
+          fi
+          find /backups -name 'mcpanel-*.sql.gz' -mtime +14 -delete
+          sleep 86400
+        done
+
+  panel-web:
+    build:
+      context: ..
+      dockerfile: panel/web/Dockerfile
+      args:
+        VITE_API_BASE: /api
+    restart: unless-stopped
+    networks: [internal]
+
+  # Public Minecraft entry point. Routes each connection by the hostname the
+  # player typed to that server's backend, passing the connection through
+  # untouched (backends do their own Microsoft login check).
+  mc-router:
+    image: itzg/mc-router:1.49.0
+    container_name: mc-router
+    restart: unless-stopped
+    environment:
+      # Reloaded via SIGHUP by panel-api after each change (src/router.ts). No file
+      # watch: it crashes the router if the file doesn't exist yet on first boot.
+      ROUTES_CONFIG: /config/routes.json
+      # Default is 1 new connection/second for ALL servers combined, so every
+      # server-list ping and join queued behind the others (~1 s delays).
+      CONNECTION_RATE_LIMIT: "50"
+      # Sleep/wake: panel-api (src/scaler.ts) starts and stops servers on request.
+      AUTO_SCALE_WEBHOOK_URL: http://panel-api:8080/internal/scale
+      AUTO_SCALE_WEBHOOK_HEADERS: Authorization=Bearer ${SCALER_TOKEN}
+      AUTO_SCALE_DOWN_AFTER: 15m
+      AUTO_SCALE_WEBHOOK_WAKE_TIMEOUT: 4m
+      AUTO_SCALE_ASLEEP_MOTD: "§bSleeping §7- join to wake it up (about a minute)"
+      AUTO_SCALE_LOADING_MOTD: "§eWaking up §7- ready in about a minute"
+      # The Java client gives up after ~30 s, modded servers take longer to start.
+      AUTO_SCALE_WAKE_KICK_MESSAGE: "The server is waking up - join again in about a minute!"
+    volumes:
+      - router-config:/config
+    ports:
+      - "25565:25565"
+    networks: [internal]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Directory mount: a single-file mount keeps the old file after a deploy replaces it.
+      - ./caddy:/etc/caddy
+      - caddy-data:/data
+    depends_on:
+      - panel-api
+      - panel-web
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  postgres-data:
+  router-config:
+  caddy-data:

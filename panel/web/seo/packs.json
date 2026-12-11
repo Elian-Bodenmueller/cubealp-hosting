@@ -1,0 +1,155 @@
+[
+  {
+    "path": "cobblemon",
+    "modrinth": "cobblemon-fabric",
+    "name": "Cobblemon",
+    "packName": "Cobblemon Official Modpack",
+    "keyword": "Cobblemon server hosting",
+    "icon": "/modpack-hosting/icons/cobblemon.png",
+    "loader": "Fabric",
+    "mc": "1.21.1",
+    "plan": "standard",
+    "intro": "Catch, train and battle Pokémon-style creatures together with your friends. Cubealp installs the official Cobblemon modpack for you, so the server runs exactly the mods your friends need.",
+    "highlights": [
+      "Official Cobblemon modpack, installed with one click",
+      "Your friends get a share page that tells them the exact pack version to install",
+      "Back up your world before trading sessions or big updates"
+    ]
+  },
+  {
+    "path": "cobbleverse",
+    "modrinth": "cobbleverse",
+    "name": "COBBLEVERSE",
+    "packName": "COBBLEVERSE - Pokemon Adventure",
+    "keyword": "COBBLEVERSE server hosting",
+    "icon": "/modpack-hosting/icons/cobbleverse.png",
+    "loader": "Fabric",
+    "mc": "1.21.1",
+    "plan": "standard",
+    "intro": "COBBLEVERSE turns Cobblemon into a full adventure with gyms, badges and new structures. Run it on your own server so your whole group plays the same world.",
+    "highlights": [
+      "Install COBBLEVERSE straight from Modrinth in one click",
+      "Pick an older pack version if your friends are not on the newest one yet",
+      "Live console to run commands while you play"
+    ]
+  },
+  {
+    "path": "cobblemon-delta",
+    "modrinth": "cobblemondelta",
+    "name": "Cobblemon Delta",
+    "packName": "Cobblemon Delta",
+    "keyword": "Cobblemon Delta server hosting",
+    "icon": "/modpack-hosting/icons/cobblemon-delta.png",
+    "loader": "Fabric",
+    "mc": "1.21.1",
+    "plan": "standard",
+    "intro": "Cobblemon Delta adds raids, dungeons and quality-of-life mods on top of Cobblemon. Get your own Delta server running in a couple of minutes, without hunting for server files.",
+    "highlights": [
+      "The pack installs itself - loader, mods and configs",
+      "File manager to tweak configs in the browser",
+      "Whitelist your friends from a simple player list"
+    ]
+  },
+  {
+    "path": "prominence-2",
+    "modrinth": "prominence-2-fabric",
+    "name": "Prominence II",
+    "packName": "Prominence II: Hasturian Era",
+    "keyword": "Prominence 2 server hosting",
+    "icon": "/modpack-hosting/icons/prominence-2.webp",
+    "loader": "Fabric",
+    "mc": "1.20.1",
+    "plan": "pro",
+    "intro": "Prominence II is a story-driven RPG pack with talent trees, artifact weapons and big bosses. It's more fun in a group, so give your party its own server.",
+    "highlights": [
+      "Prominence II installed with one click",
+      "Back up before each boss so a wipe never costs you the world",
+      "Op and whitelist players without typing commands"
+    ]
+  },
+  {
+    "path": "create-plus",
+    "modrinth": "create_plus",
+    "name": "Create+",
+    "packName": "Create+",
+    "keyword": "Create mod server hosting",
+    "icon": "/modpack-hosting/icons/create-plus.webp",
+    "loader": "NeoForge",
+    "mc": "1.21.1",
+    "plan": "standard",
+    "intro": "Create+ is a light vanilla-plus pack built around the Create mod and its addons. Build factories, trains and contraptions together on a server that stays online when you log off.",
+    "highlights": [
+      "Create+ installed with one click",
+      "Edit Create configs in the browser file manager",
+      "Backups so a runaway contraption can be undone"
+    ]
+  },
+  {
+    "path": "cave-horror-project",
+    "modrinth": "cave-horror-project-modpack",
+    "name": "Cave Horror Project",
+    "packName": "Cave Horror Project 1",
+    "keyword": "Cave Horror Project server hosting",
+    "icon": "/modpack-hosting/icons/cave-horror-project.webp",
+    "loader": "Forge",
+    "mc": "1.20.1",
+    "plan": "standard",
+    "intro": "Cave Horror Project is a horror pack with quests and a story - best played with friends who scream louder than you. Host it yourself and invite your group.",
+    "highlights": [
+      "Cave Horror Project installed with one click",
+      "Share page so friends install the matching pack version",
+      "Live console to keep an eye on the server"
+    ]
+  },
+  {
+    "path": "homestead",
+    "modrinth": "homestead",
+    "name": "Homestead",
+    "packName": "Homestead",
+    "keyword": "Homestead modpack server hosting",
+    "icon": "/modpack-hosting/icons/homestead.webp",
+    "loader": "Fabric",
+    "mc": "1.20.1",
+    "plan": "standard",
+    "intro": "Homestead is a cozy pack about farming, building and quests. Start a shared homestead with your friends that keeps growing while you're away.",
+    "highlights": [
+      "Homestead installed with one click",
+      "Backups of your village with one click",
+      "Friends join with one clean address"
+    ]
+  },
+  {
+    "path": "pixelmon",
+    "modrinth": "the-pixelmon-modpack",
+    "name": "Pixelmon",
+    "packName": "The Pixelmon Modpack",
+    "keyword": "Pixelmon server hosting",
+    "icon": "/modpack-hosting/icons/pixelmon.webp",
+    "loader": "NeoForge",
+    "mc": "1.21.1",
+    "plan": "standard",
+    "intro": "The Pixelmon Modpack bundles the Pixelmon mod with maps and world generation for a ready-made adventure. Host it for your friends without setting up Forge by hand.",
+    "highlights": [
+      "The Pixelmon Modpack installed with one click",
+      "Choose the pack version your friends already have",
+      "File manager and live console in the browser"
+    ]
+  },
+  {
+    "path": "christmas-dreams",
+    "modrinth": "christmas-dreams",
+    "name": "Christmas Dreams",
+    "packName": "Christmas Dreams",
+    "keyword": "Christmas Minecraft server hosting",
+    "icon": "/modpack-hosting/icons/christmas-dreams.webp",
+    "loader": "Fabric",
+    "mc": "1.20.1",
+    "plan": "standard",
+    "intro": "A cozy winter survival pack with snow, presents and festive food - made for a Christmas server with your friends. Cubealp installs it for you in a few minutes; our test lab verified it starts on the Standard plan.",
+    "highlights": [
+      "Christmas Dreams installed and configured with one click",
+      "Your friends get a share page with the exact pack version for the Modrinth App",
+      "Shaders stay on each player's PC - the server doesn't need them"
+    ]
+  }
+]

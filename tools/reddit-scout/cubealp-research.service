@@ -1,0 +1,13 @@
+[Unit]
+Description=CubeAlp autonomous web research
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cubealp-scout
+EnvironmentFile=%h/cubealp-scout/scout.env
+ExecStart=/usr/bin/python3 %h/cubealp-scout/research.py
+Nice=15
+CPUQuota=10%
+MemoryMax=128M
+TimeoutStartSec=14min
+NoNewPrivileges=true
+UMask=0077

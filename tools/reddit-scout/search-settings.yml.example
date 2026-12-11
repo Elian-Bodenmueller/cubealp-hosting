@@ -1,0 +1,18 @@
+use_default_settings:
+  engines:
+    keep_only: [google, bing]
+general:
+  instance_name: CubeAlp private research
+search:
+  formats: [html, json]
+  safe_search: 1
+  suspended_times:
+    SearxEngineAccessDenied: 86400
+    SearxEngineCaptcha: 86400
+    SearxEngineTooManyRequests: 3600
+server:
+  secret_key: REPLACE_WITH_RANDOM_SECRET
+  limiter: false
+  image_proxy: false
+outgoing:
+  request_timeout: 10.0

@@ -1,0 +1,20 @@
+services:
+  search:
+    image: docker.io/searxng/searxng@sha256:64936ab0847aae6494d37edf688ce792b262e8467d48ad844c0bf3f899a45249
+    container_name: cubealp-research-search
+    restart: unless-stopped
+    ports: ["127.0.0.1:8888:8080"]
+    volumes:
+      - ./search-config:/etc/searxng
+      - ./search-cache:/var/cache/searxng
+    environment:
+      GRANIAN_WORKERS: "1"
+      GRANIAN_THREADS: "1"
+    mem_limit: 256m
+    cpus: 0.25
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

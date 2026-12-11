@@ -1,0 +1,31 @@
+cubealp.com {
+	# mc-router talks to this on the internal network only.
+	handle /api/internal/* {
+		respond 404
+	}
+	handle /api/* {
+		uri strip_prefix /api
+		reverse_proxy panel-api:8080
+	}
+	handle {
+		reverse_proxy panel-web:80
+	}
+}
+
+www.cubealp.com {
+	redir https://cubealp.com{uri} permanent
+}
+
+# LuminBlox (separate project, see infra/luminblox) shares this box and Caddy.
+luminblox.com {
+	reverse_proxy luminblox-app:5000
+}
+
+www.luminblox.com {
+	redir https://luminblox.com{uri} permanent
+}
+
+# Old address from before the domain existed - keep redirecting visitors.
+panel.203.0.113.10.nip.io {
+	redir https://cubealp.com{uri} permanent
+}

@@ -1,0 +1,13 @@
+{
+  "name": "mc-server-hosting",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "agent",
+    "panel/api",
+    "panel/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w shared && npm run build -w agent && npm run build -w panel/api && npm run build -w panel/web"
+  }
+}

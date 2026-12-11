@@ -1,0 +1,63 @@
+# LuminBlox on the Hetzner box, next to Cubealp. Own project, own database.
+# Caddy (Cubealp stack) serves luminblox.com and proxies to `luminblox-app`.
+name: luminblox
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: luminblox
+      POSTGRES_PASSWORD: ${LUMINBLOX_DB_PASSWORD}
+      POSTGRES_DB: luminblox
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U luminblox"]
+      interval: 5s
+      retries: 20
+    networks: [private]
+
+  app:
+    image: luminblox-app:latest
+    container_name: luminblox-app
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgres://luminblox:${LUMINBLOX_DB_PASSWORD}@db:5432/luminblox
+    depends_on:
+      db:
+        condition: service_healthy
+    # Keep the site from eating the RAM Cubealp/Minecraft need on this box.
+    mem_limit: 600m
+    networks: [private, infra_internal]
+
+  # Nightly database dump, kept 14 days.
+  db-backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${LUMINBLOX_DB_PASSWORD}
+    volumes:
+      - /root/luminblox-backups:/backups
+    depends_on: [db]
+    networks: [private]
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -o pipefail
+        while true; do
+          f=/backups/luminblox-$$(date +%Y-%m-%d_%H%M).sql.gz
+          if pg_dump -h db -U luminblox luminblox | gzip > "$$f.part"; then mv "$$f.part" "$$f"; echo "ok $$f"; else rm -f "$$f.part"; echo "FAILED" >&2; fi
+          find /backups -name 'luminblox-*.sql.gz' -mtime +14 -delete
+          sleep 86400
+        done
+
+volumes:
+  db-data:
+
+networks:
+  private:
+  infra_internal:
+    external: true

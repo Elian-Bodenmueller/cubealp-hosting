@@ -1,0 +1,14 @@
+[Unit]
+Description=Private CubeAlp admin scout bridge
+[Service]
+WorkingDirectory=%h/cubealp-scout
+EnvironmentFile=%h/cubealp-scout/scout.env
+ExecStart=/usr/bin/python3 %h/cubealp-scout/bridge.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+MemoryMax=64M
+CPUQuota=5%
+UMask=0077
+[Install]
+WantedBy=default.target

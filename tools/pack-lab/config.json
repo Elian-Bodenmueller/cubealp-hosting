@@ -1,0 +1,28 @@
+{
+  "agent_url": "http://100.64.0.10:7700",
+  "agent_env": "~/mc-server-hosting/agent/.env",
+  "port": 31900,
+  "heap_mb": 4096,
+  "standard_limit_mb": 4600,
+  "timeout_minutes": 25,
+  "reserve_mb": 1536,
+  "max_load": 4.0,
+  "top_packs": 1600,
+  "retest_days": 14,
+  "refresh_hours": 12,
+  "priority_packs": [
+    "cobblemon-fabric",
+    "cobbleverse",
+    "cobblemondelta",
+    "prominence-2-fabric",
+    "create_plus",
+    "cave-horror-project-modpack",
+    "homestead",
+    "the-pixelmon-modpack"
+  ],
+  "top_followed": 100,
+  "parallel": 2,
+  "expected_test_mb": 3500,
+  "hard_floor_mb": 1536,
+  "start_spacing_s": 180
+}

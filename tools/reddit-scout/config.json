@@ -1,0 +1,263 @@
+{
+  "discovery_mode": "server_web",
+  "model": "gemma3:4b",
+  "max_age_days": 7,
+  "queries_per_run": 4,
+  "subreddits_per_run": 2,
+  "max_model_calls": 30,
+  "minimum_score": 40,
+  "min_available_memory_mb": 4500,
+  "max_load": 2.5,
+  "approved_rule_hashes": {},
+  "research_lanes": {
+    "demand": [
+      "minecraft hosting help small group",
+      "minecraft switching server host help",
+      "minecraft modpack server setup help",
+      "minecraft hosting europe friends",
+      "minecraft server hosting deutsch hilfe",
+      "minecraft serveur hebergement aide"
+    ],
+    "partner": [
+      "minecraft modpack author seeking hosting sponsor",
+      "minecraft community looking for hosting partner",
+      "minecraft creator seeking server hosting sponsorship",
+      "minecraft small streamer community server sponsor"
+    ],
+    "editorial": [
+      "minecraft write for us server hosting sponsored content",
+      "minecraft tutorial publisher advertising sponsorship policy",
+      "minecraft modpack guide contribute article editorial policy"
+    ],
+    "listing": [
+      "minecraft hosting provider directory submit your company",
+      "minecraft modpack platform hosting providers listing requirements",
+      "minecraft server hosting advertising forum rules providers"
+    ]
+  },
+  "subreddits": [
+    "MinecraftServer",
+    "ModdedMC",
+    "cobblemon",
+    "ModdedMinecraft",
+    "Minecraft",
+    "allthemods",
+    "fabricmc",
+    "MinecraftBuddies",
+    "aternos",
+    "MinecraftServers"
+  ],
+  "queries": [
+    "minecraft hosting help",
+    "minecraft server host recommendations",
+    "minecraft server small group",
+    "minecraft modpack server install",
+    "minecraft server setup beginner",
+    "minecraft hosting europe",
+    "minecraft hosting switzerland",
+    "minecraft hosting germany",
+    "minecraft server friends paid",
+    "cobblemon server hosting",
+    "cobblemon private server setup",
+    "cobblemon modpack install server",
+    "modrinth server hosting",
+    "modrinth modpack server help",
+    "fabric server hosting friends",
+    "forge server hosting help",
+    "neoforge server hosting",
+    "create modpack server setup",
+    "minecraft server cannot host pc",
+    "minecraft server laptop hosting",
+    "minecraft realms mods alternative",
+    "minecraft aternos alternative paid",
+    "minecraft host custom modpack",
+    "minecraft server transfer world",
+    "minecraft mismatched mod list",
+    "minecraft install server pack",
+    "minecraft wrong modloader server",
+    "minecraft server client side mods",
+    "minecraft server crash startup modpack",
+    "minecraft server backup restore",
+    "minecraft hosting easy setup",
+    "minecraft server share modpack friends",
+    "minecraft hosting deutsch hilfe",
+    "minecraft serveur hebergement aide",
+    "minecraft server hosting schweiz",
+    "minecraft two players modded server"
+  ],
+  "research": {
+    "max_searches": 7,
+    "brave_per_run": 3,
+    "demand_needs": [
+      "which minecraft server host",
+      "looking for minecraft server hosting",
+      "minecraft hosting recommendation",
+      "aternos alternative",
+      "aternos too laggy",
+      "aternos queue",
+      "realms alternative mods",
+      "leaving apex hosting",
+      "bisecthosting worth it",
+      "shockbyte alternative",
+      "switching minecraft host",
+      "host modpack server for friends",
+      "modded server for me and my friends",
+      "paid minecraft server worth it",
+      "minecraft server without port forwarding",
+      "how much ram minecraft modpack server",
+      "minecraft server for friends cheap",
+      "rent minecraft server modded",
+      "minecraft server hosting help",
+      "first time hosting minecraft server",
+      "minecraft server mieten",
+      "welcher minecraft server hoster",
+      "hébergeur serveur minecraft",
+      "alquilar servidor minecraft"
+    ],
+    "demand_contexts": [
+      "",
+      "cobblemon",
+      "fabric",
+      "neoforge",
+      "create mod",
+      "modpack",
+      "all the mods",
+      "friends",
+      "europe"
+    ],
+    "evergreen": {
+      "partner": [
+        "minecraft modpack author seeking hosting sponsor",
+        "modpack looking for server hosting partner",
+        "minecraft community looking for hosting partner",
+        "minecraft modpack official server host partner wanted",
+        "minecraft creator looking for server hosting sponsorship",
+        "smp looking for hosting sponsor",
+        "minecraft youtuber looking for server host sponsor",
+        "modpack discord hosting partner application"
+      ],
+      "editorial": [
+        "minecraft write for us server hosting",
+        "minecraft guest post guidelines modpack guide",
+        "minecraft blog accepting sponsored posts",
+        "minecraft modpack guide contribute article editorial policy",
+        "gaming blog write for us minecraft",
+        "minecraft news site advertise with us"
+      ],
+      "listing": [
+        "minecraft hosting provider directory submit your company",
+        "list your minecraft hosting company",
+        "minecraft server hosting comparison add your host",
+        "geyser hosting providers list submit",
+        "game server hosting directory add listing",
+        "best minecraft hosting list submit provider"
+      ]
+    },
+    "modrinth": {
+      "min_downloads": 20000,
+      "max_downloads": 4000000,
+      "min_follows": 100,
+      "max_age_days": 60,
+      "per_day": 20,
+      "every_hours": 6
+    },
+    "tested_packs": {
+      "cobblemon-fabric": "2.5 GB RAM, Standard plan",
+      "cobbleverse": "2.6 GB RAM, Standard plan",
+      "cobblemondelta": "2.5 GB RAM, Standard plan",
+      "prominence-2-fabric": "5.2 GB RAM, needs Pro (auto-repaired a pack bug)"
+    },
+    "brave_spacing_s": 15,
+    "lemmy": {
+      "instance": "lemmy.world",
+      "per_run": 2,
+      "queries": [
+        "minecraft server host",
+        "minecraft hosting",
+        "minecraft modpack server",
+        "aternos",
+        "minecraft server friends",
+        "modded minecraft server"
+      ]
+    },
+    "brave_max_per_run": 8,
+    "brave_daily_max": 150,
+    "evergreen_per_run": 6
+  },
+  "model_keep_alive": "10m",
+  "triage_seconds": 420,
+  "training_examples": [
+    {
+      "title": "Completely new to Minecraft hosting — looking for advice and recommendations",
+      "body": "I want to host a small server with some mods for me and a few friends. Which host should I use?",
+      "subreddit": "Minecraft",
+      "intent": "purchase",
+      "score": 88,
+      "evidence": "Which host should I use?",
+      "reason": "Beginner explicitly asks which host to use for a small modded friend server."
+    },
+    {
+      "title": "Help, our Server keeps crashing",
+      "body": "Me and my friend uploaded our world to a host and now the server keeps crashing on startup.",
+      "subreddit": "Minecraft",
+      "intent": "troubleshooting",
+      "score": 55,
+      "evidence": "the server keeps crashing on startup",
+      "reason": "Existing server crashes; help with the cause first, hosting only if relevant."
+    },
+    {
+      "title": "Whats the best modpack going around right now",
+      "body": "Me and 7 friends want to start a Cobblemon world, which pack should we use?",
+      "subreddit": "cobblemon",
+      "intent": "pack_choice",
+      "score": 45,
+      "evidence": "which pack should we use?",
+      "reason": "Choosing a pack for a group; hosting is only implied."
+    },
+    {
+      "title": "Looking for a minecraft server",
+      "body": "I dont mind if the server is modded as long as I can make new friends.",
+      "subreddit": "MinecraftServer",
+      "intent": "none",
+      "score": 0,
+      "evidence": "",
+      "reason": "A player wants a server to JOIN, not hosting."
+    },
+    {
+      "title": "What is UUID & How to Find a Player's UUID",
+      "body": "Check out Godlike Host to host your Minecraft server.",
+      "subreddit": "GodlikeHosting",
+      "intent": "none",
+      "score": 0,
+      "evidence": "",
+      "reason": "A hosting company's own guide and advertisement."
+    },
+    {
+      "title": "Help finding host",
+      "body": "Looking for a free host that can take my 2 GB world, I cannot pay anything.",
+      "subreddit": "MinecraftServer",
+      "intent": "purchase",
+      "score": 15,
+      "evidence": "Looking for a free host",
+      "reason": "Wants free hosting only; poor fit for a paid host."
+    },
+    {
+      "title": "Our modpack is looking for a server hosting sponsor",
+      "body": "We are a Fabric modpack with 200k downloads looking for a hosting partner to offer our players servers.",
+      "subreddit": "fabricmc",
+      "intent": "partnership",
+      "score": 70,
+      "evidence": "looking for a hosting partner",
+      "reason": "Pack author explicitly seeks a hosting partner."
+    },
+    {
+      "title": "Have you ever wanted to be part of building a Minecraft hosting company?",
+      "body": "We are recruiting staff for our new host.",
+      "subreddit": "mcstaff",
+      "intent": "none",
+      "score": 0,
+      "evidence": "",
+      "reason": "Recruiting for a competing host, not buying hosting."
+    }
+  ]
+}
